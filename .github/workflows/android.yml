@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
 
     - name: Get Date
       id: get-date
@@ -18,7 +18,7 @@ jobs:
       shell: bash
 
     - name: Cache Buildozer
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: .buildozer
         key: ${{ runner.os }}-buildozer-${{ steps.get-date.outputs.date }}
@@ -30,7 +30,8 @@ jobs:
         buildozer_version: stable
 
     - name: Upload APK artifact
-      uses: actions/upload-artifact@v3
+      # Burayı en güncel v4 sürümüne güncelledik
+      uses: actions/upload-artifact@v4
       with:
         name: package
         path: bin/*.apk
